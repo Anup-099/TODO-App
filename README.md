@@ -175,3 +175,9 @@ Through this project, I gained practical experience in:
 ## 11. License
 
 This project is developed for educational and learning purposes.
+
+#Live Demo
+live application:
+https://todo-app-e8z9.vercel.app/
+
+
