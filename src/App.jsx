@@ -7,10 +7,9 @@ import {
   Sparkles,
   Sun,
   Trash2, X,
-} from 'lucide-react'
-import { useEffect, useMemo, useState } from 'react'
-
-const STORAGE_KEY = 'daylist-todos-v1'
+} from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
+const STORAGE_KEY = 'TODO-todos-v1'
 
 function readTodos() {
   try {
@@ -27,6 +26,8 @@ function readTodos() {
 }
 
 export default function App() {
+  const [dueDate, setDueDate] = useState("");
+  const [dueTime, setDueTime] = useState("");
   const [todos, setTodos] = useState(readTodos)
   const [filter, setFilter] = useState('all')
   const [search, setSearch] = useState('')
@@ -52,6 +53,9 @@ export default function App() {
   function resetForm() {
     setTitle('')
     setDescription('')
+    setDueDate("")
+    setDueTime("")
+    
     setEditingId(null)
   }
 
@@ -105,9 +109,9 @@ export default function App() {
     <main className={dark ? 'app-shell dark' : 'app-shell'}>
       <div className="app-layout">
         <aside className="sidebar">
-          <a className="brand" href="#" aria-label="Daylist home">
+          <a className="brand" href="#" aria-label="TODO home">
             <span className="brand-icon"><CheckCheck size={21} /></span>
-            <span>daylist<span className="brand-dot">.</span></span>
+            <span>TODO<span className="brand-dot">.</span></span>
           </a>
 
           <div className="sidebar-label">WORKSPACE</div>
